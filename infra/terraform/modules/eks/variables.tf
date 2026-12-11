@@ -17,7 +17,3 @@ variable "node_capacity_type" {
 variable "node_instance_types" {
   type = list(string)
 }
-
-variable "allowed_eks_public_cidrs" {
-  type = list(string)
-}

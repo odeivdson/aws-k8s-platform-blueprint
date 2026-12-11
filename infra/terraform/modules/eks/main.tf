@@ -26,6 +26,12 @@ resource "aws_iam_role_policy_attachment" "cluster_policy" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"
 }
 
+resource "aws_cloudwatch_log_group" "eks_cluster" {
+  name              = "/aws/eks/${var.name_prefix}-eks/cluster"
+  retention_in_days = 14
+  kms_key_id        = aws_kms_key.eks.arn
+}
+
 resource "aws_eks_cluster" "this" {
   name     = "${var.name_prefix}-eks"
   version  = var.cluster_version
@@ -46,7 +52,10 @@ resource "aws_eks_cluster" "this" {
     resources = ["secrets"]
   }
 
-  depends_on = [aws_iam_role_policy_attachment.cluster_policy]
+  depends_on = [
+    aws_iam_role_policy_attachment.cluster_policy,
+    aws_cloudwatch_log_group.eks_cluster,
+  ]
 }
 
 data "tls_certificate" "eks_oidc" {

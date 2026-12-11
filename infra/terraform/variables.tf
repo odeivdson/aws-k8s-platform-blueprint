@@ -51,9 +51,3 @@ variable "node_instance_types" {
   type        = list(string)
   default     = ["t3.medium"]
 }
-
-variable "allowed_eks_public_cidrs" {
-  description = "Restricted CIDR ranges allowed to reach the EKS public API endpoint (avoid 0.0.0.0/0)."
-  type        = list(string)
-  default     = ["10.20.0.0/16"]
-}

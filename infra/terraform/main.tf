@@ -20,12 +20,11 @@ module "s3" {
 module "eks" {
   source = "./modules/eks"
 
-  name_prefix              = local.name_prefix
-  cluster_version          = var.kubernetes_version
-  private_subnet_ids       = module.vpc.private_subnet_ids
-  node_capacity_type       = var.node_capacity_type
-  node_instance_types      = var.node_instance_types
-  allowed_eks_public_cidrs = var.allowed_eks_public_cidrs
+  name_prefix         = local.name_prefix
+  cluster_version     = var.kubernetes_version
+  private_subnet_ids  = module.vpc.private_subnet_ids
+  node_capacity_type  = var.node_capacity_type
+  node_instance_types = var.node_instance_types
 }
 
 module "iam_irsa" {

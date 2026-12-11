@@ -21,3 +21,7 @@ output "eks_oidc_provider_arn" {
 output "platform_app_irsa_role_arn" {
   value = module.iam_irsa.platform_app_role_arn
 }
+
+output "alb_controller_irsa_role_arn" {
+  value = module.iam_irsa.alb_controller_role_arn
+}
