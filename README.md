@@ -4,6 +4,7 @@
 ![AWS](https://img.shields.io/badge/Cloud-AWS-orange)
 ![Kubernetes](https://img.shields.io/badge/Orchestration-Kubernetes%20%2F%20EKS-blue)
 ![IaC](https://img.shields.io/badge/IaC-Terraform-purple)
+![License](https://img.shields.io/badge/License-MIT-blue)
 
 A production-oriented **Platform Engineering & Infrastructure Blueprint** using **Terraform** to provision a secure, multi-AZ AWS foundation with **Kubernetes (EKS)** and full **Observability** (**Grafana**, **Prometheus**, and **OpenTelemetry**), plus local reproducibility via **Kind / LocalStack**.
 
@@ -48,7 +49,7 @@ flowchart TB
 - **Networking:** VPC, Multi-AZ Public/Private Subnets, Route Tables, NAT Gateway, Security Groups.
 - **Compute & Ingress:** Amazon EKS, Application Load Balancer (ALB).
 - **Security & Storage:** IAM Roles (least privilege), S3 encryption (SSE-S3/KMS) & lifecycle rules.
-- **Observability:** Metrics, traces, and dashboards with Prometheus, OpenTelemetry, and Grafana.
+- **Architecture Governance:** ADRs in [`docs/adr/`](docs/adr/README.md) ([ADR-0001](docs/adr/0001-vpc-multi-az-isolation-and-nat-finops.md), [ADR-0002](docs/adr/0002-eks-vs-ecs-and-irsa-least-privilege.md), [ADR-0003](docs/adr/0003-observability-prometheus-grafana-otel.md), [ADR-0004](docs/adr/0004-aws-finops-platform-cost-model.md)).
 
 ---
 
@@ -69,7 +70,7 @@ flowchart TB
 ## Roadmap
 
 - [x] Repository & platform blueprint scope definition
-- [ ] ADRs (VPC isolation, EKS vs. ECS trade-offs, Observability strategy)
-- [ ] Terraform modules (VPC Multi-AZ, IAM, S3, EKS)
+- [x] ADRs (VPC isolation, EKS vs. ECS & IRSA, Observability strategy, FinOps cost model)
+- [ ] Terraform modules (VPC Multi-AZ, IAM/IRSA, S3, EKS, ALB)
 - [ ] Observability stack manifests (Grafana, Prometheus, OpenTelemetry)
 - [ ] Local Kind / LocalStack validation guide
