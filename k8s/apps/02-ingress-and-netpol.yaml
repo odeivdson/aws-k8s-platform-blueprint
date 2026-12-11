@@ -1,0 +1,47 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: platform-echo-alb
+  namespace: platform-apps
+  annotations:
+    # Shared ALB Ingress group (FinOps: 1 ALB shared across services)
+    alb.ingress.kubernetes.io/group.name: platform-shared-alb
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS":443}]'
+    alb.ingress.kubernetes.io/ssl-policy: ELBSecurityPolicy-TLS13-1-2-2021-06
+spec:
+  ingressClassName: alb
+  rules:
+    - host: echo.platform.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: platform-echo
+                port:
+                  number: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: platform-apps-ingress-policy
+  namespace: platform-apps
+spec:
+  podSelector:
+    matchLabels:
+      app: platform-echo
+  policyTypes:
+    - Ingress
+  ingress:
+    # Allow traffic from observability namespace (Prometheus) and same namespace
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: observability
+        - podSelector: {}
+      ports:
+        - protocol: TCP
+          port: 8080
