@@ -1,6 +1,7 @@
 # aws-k8s-platform-blueprint
 
-![Status](https://img.shields.io/badge/Status-In%20Progress-yellow)
+![Status](https://img.shields.io/badge/Status-Ready-brightgreen)
+[![CI](https://github.com/odeivdson/aws-k8s-platform-blueprint/actions/workflows/ci.yml/badge.svg)](https://github.com/odeivdson/aws-k8s-platform-blueprint/actions/workflows/ci.yml)
 ![AWS](https://img.shields.io/badge/Cloud-AWS-orange)
 ![Kubernetes](https://img.shields.io/badge/Orchestration-Kubernetes%20%2F%20EKS-blue)
 ![IaC](https://img.shields.io/badge/IaC-Terraform-purple)
@@ -54,16 +55,46 @@ flowchart TB
 
 ---
 
-## Planned Repository Structure
+## Repository Structure
 
 ```text
+├── .github/workflows/     # CI pipeline (Terraform validate + Trivy IaC/K8s scan)
 ├── docs/
-│   └── adr/               # Architecture Decision Records & network/security trade-offs
+│   └── adr/               # Architecture Decision Records & FinOps cost model
 ├── infra/
-│   └── terraform/         # VPC, IAM, EKS, ALB, and S3 modules
+│   └── terraform/         # VPC Multi-AZ, S3, EKS, and IAM IRSA modules
 ├── k8s/
-│   └── observability/     # Grafana, Prometheus & OpenTelemetry manifests/Helm values
-└── local/                 # Kind + LocalStack quickstart setup
+│   ├── apps/              # Hardened sample workload & IRSA ServiceAccount
+│   └── observability/     # OpenTelemetry Collector, Prometheus & Grafana
+├── local/                 # Kind + LocalStack cross-platform quickstart
+└── Makefile               # macOS / Linux developer shortcuts
+```
+
+---
+
+## Quick Start
+
+### 1. Run Locally with Kind + LocalStack ($0/month)
+
+**macOS / Linux:**
+```bash
+make local-up
+# Grafana: kubectl -n observability port-forward svc/grafana 3000:3000 (admin/admin)
+make local-down
+```
+
+**Windows (PowerShell):**
+```powershell
+powershell -ExecutionPolicy Bypass -File .\local\up.ps1
+powershell -ExecutionPolicy Bypass -File .\local\down.ps1
+```
+
+### 2. Validate Terraform & Security Policies
+
+```bash
+# Or `make tf-validate` on macOS/Linux
+(cd infra/terraform && terraform init -backend=false && terraform fmt -check -recursive && terraform validate)
+trivy config --severity HIGH,CRITICAL infra/terraform
 ```
 
 ---
@@ -73,5 +104,5 @@ flowchart TB
 - [x] Repository & platform blueprint scope definition
 - [x] ADRs (VPC isolation, EKS vs. ECS & IRSA, Observability strategy, FinOps cost model)
 - [x] Terraform modules (VPC Multi-AZ, IAM/IRSA, S3, EKS, ALB)
-- [ ] Observability stack manifests (Grafana, Prometheus, OpenTelemetry)
-- [ ] Local Kind / LocalStack validation guide
+- [x] Observability stack manifests (Grafana, Prometheus, OpenTelemetry)
+- [x] Local Kind / LocalStack validation guide & CI

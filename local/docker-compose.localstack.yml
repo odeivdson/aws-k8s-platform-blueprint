@@ -1,0 +1,16 @@
+services:
+  localstack:
+    image: localstack/localstack:4.2
+    container_name: platform-blueprint-localstack
+    environment:
+      SERVICES: s3,iam,sts
+      AWS_DEFAULT_REGION: us-east-1
+    ports:
+      - "4566:4566"
+    volumes:
+      - ./init-s3.sh:/etc/localstack/init/ready.d/init-s3.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "awslocal s3 ls s3://aws-k8s-platform-dev-artifacts >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 15

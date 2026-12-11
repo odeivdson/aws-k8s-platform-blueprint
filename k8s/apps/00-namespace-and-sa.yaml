@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: platform-apps
+  labels:
+    app.kubernetes.io/part-of: aws-k8s-platform-blueprint
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: platform-app-sa
+  namespace: platform-apps
+  annotations:
+    # Populated with terraform output -raw platform_app_irsa_role_arn in EKS environments
+    eks.amazonaws.com/role-arn: "arn:aws:iam::ACCOUNT_ID:role/aws-k8s-platform-dev-platform-app-irsa"
+automountServiceAccountToken: false
