@@ -72,6 +72,6 @@ flowchart TB
 
 - [x] Repository & platform blueprint scope definition
 - [x] ADRs (VPC isolation, EKS vs. ECS & IRSA, Observability strategy, FinOps cost model)
-- [ ] Terraform modules (VPC Multi-AZ, IAM/IRSA, S3, EKS, ALB)
+- [x] Terraform modules (VPC Multi-AZ, IAM/IRSA, S3, EKS, ALB)
 - [ ] Observability stack manifests (Grafana, Prometheus, OpenTelemetry)
 - [ ] Local Kind / LocalStack validation guide
