@@ -7,7 +7,10 @@ Write-Host "[1/4] Starting LocalStack (S3, IAM, STS)..."
 docker compose -f "$ScriptDir\docker-compose.localstack.yml" up -d --wait
 
 Write-Host "[2/4] Creating Kind cluster (aws-k8s-blueprint)..."
+$prevPref = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
 $clusters = kind get clusters 2>$null
+$ErrorActionPreference = $prevPref
 if (-not ($clusters -contains "aws-k8s-blueprint")) {
     kind create cluster --config "$ScriptDir\kind-config.yaml"
 } else {
