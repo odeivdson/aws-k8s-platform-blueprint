@@ -30,15 +30,16 @@ flowchart TB
     subgraph VPC["AWS VPC (Multi-AZ)"]
         subgraph Public["Public Subnets (AZ-a / AZ-b)"]
             ALB
-            NAT["NAT Gateway"]
+            NAT["NAT Gateway (FinOps Toggle)"]
         end
         subgraph Private["Private Subnets (AZ-a / AZ-b)"]
-            EKS["EKS Worker Nodes"]
+            EKS["EKS Worker Nodes (IMDSv2)"]
             Obs["Grafana + Prometheus + OpenTelemetry"]
             EKS --> Obs
         end
+        S3EP["S3 Gateway Endpoint ($0)"]
     end
-    EKS --> S3["S3 (Encrypted + Lifecycle Policies)"]
+    EKS -->|IRSA OIDC Least Privilege| S3EP --> S3["S3 (KMS Encrypted + Lifecycle)"]
     EKS --> NAT
 ```
 

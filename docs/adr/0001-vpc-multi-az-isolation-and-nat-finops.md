@@ -14,7 +14,8 @@ We will provision a **Multi-AZ VPC** across **2 Availability Zones** (`az-a`, `a
 1. **Public Subnets:** Host the Internet-facing **Application Load Balancer (ALB)** and **NAT Gateway(s)**.
 2. **Private Subnets:** Host **EKS Worker Nodes** and internal platform services (`Prometheus`, `Grafana`, `OpenTelemetry Collector`), with zero public IPs.
 3. **S3 Gateway VPC Endpoint (`$0`):** Routes all S3 traffic (container image layers, logs, artifacts) directly over the AWS private backbone, bypassing NAT Gateway data-processing charges ($0.045/GB).
-4. **FinOps NAT Gateway Toggle (`single_nat_gateway`):**
+4. **VPC Flow Logs:** Enabled (`ALL` traffic) to a CloudWatch Log Group with bounded retention (14 days) for network auditing and SAA-C03 security compliance.
+5. **FinOps NAT Gateway Toggle (`single_nat_gateway`):**
    - `dev` / `staging`: `single_nat_gateway = true` (~$32.40/mo saved per avoided AZ).
    - `prod`: `single_nat_gateway = false` (1 NAT Gateway per AZ for true AZ-failure resilience).
 

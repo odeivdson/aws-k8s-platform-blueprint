@@ -14,7 +14,7 @@ Platform teams standardizing on Kubernetes need portable orchestration, GitOps/H
 2. **Pod Identity (IRSA):** Enable the EKS **OIDC Provider** and bind scoped IAM Roles to specific Kubernetes `ServiceAccount`s via **IAM Roles for Service Accounts (IRSA)**—e.g.:
    - `platform-app-sa`: scoped solely to `s3:GetObject` / `s3:PutObject` on the dedicated platform artifacts bucket prefix.
    - `aws-load-balancer-controller`: scoped to ALB/TargetGroup management.
-3. **Security Hardening:** Enable EKS control-plane audit/authenticator logging and KMS envelope encryption for Kubernetes Secrets.
+3. **Security Hardening:** Enable EKS control-plane audit/authenticator logging, KMS envelope encryption for Kubernetes Secrets, restricted control-plane CIDR access, and **IMDSv2 (`http_tokens = required`)** on worker nodes to block SSRF credential theft.
 
 ## Alternatives Considered
 
