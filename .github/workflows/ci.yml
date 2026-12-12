@@ -41,3 +41,14 @@ jobs:
           scan-ref: "k8s"
           severity: "HIGH,CRITICAL"
           exit-code: "1"
+
+  adr-governance:
+    name: ADR Architecture Review (ai-adr-reviewer)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: odeivdson/ai-adr-reviewer@main
+        with:
+          adr_glob: "docs/adr/000*.md"
+          mode: "rules"
+          fail_on_critical: "true"
